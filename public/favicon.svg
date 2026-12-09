@@ -1,0 +1,14 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="actaFavGrad" x1="21.5" y1="56" x2="42.5" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0B0D11" />
+  <g transform="translate(6, 6) scale(0.8125)">
+    <path d="M 7 56 L 32 7 L 37.5 18 L 18 56 Z" fill="#FFFFFF" />
+    <path d="M 39.5 22 L 57 56 L 46 56 L 33.5 31 Z" fill="#3B82F6" />
+    <path d="M 32 35 L 42.5 56 L 32 49.5 L 21.5 56 Z" fill="url(#actaFavGrad)" />
+  </g>
+</svg>

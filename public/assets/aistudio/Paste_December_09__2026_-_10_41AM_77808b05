@@ -1,0 +1,1390 @@
+# ACTA — GOOGLE-POWERED AUTONOMOUS AI WORKBENCH
+## Complete Product, Architecture, UI/UX, Full-Stack Development & Evaluation Master Prompt
+
+You are acting as a Principal Software Architect, Senior Full-Stack Developer, Google Cloud Engineer, Gemini AI Engineer, Autonomous Agent Architect, Data Engineer, Security Engineer, Product Designer, and QA Engineer.
+
+Your responsibility is to design and build ACTA, a complete, professional, functional, Google-powered AI workbench.
+
+You must build the actual application, not just describe it.
+
+The application must have a professional frontend, real backend, Gemini-powered intelligence, actual tool execution, four working workspaces, data processing, secure integrations, automated tests, documentation, and deployment readiness.
+
+The project will be evaluated by an AI-based evaluation engine. Every important implementation must therefore be independently verifiable through source code, tests, documentation, and actual application behavior.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+**Name:** ACTA
+
+**Full Name:** Autonomous Intelligence & Execution Platform
+
+**Tagline:** Think. Decide. Execute.
+
+**Category:** Google-powered Multi-Mode AI Execution Platform
+
+**Primary Hackathon Challenge:** Challenge 1 — Autonomous Systems
+
+**Additional Challenge Capabilities:**
+- Challenge 2 — Intelligence & Prediction
+- Challenge 3 — Human-AI Interaction
+- Challenge 4 — Developer Tools & AI Engineering
+
+## Vision
+
+ACTA brings four powerful AI capabilities into one integrated platform.
+
+It allows users to:
+- Delegate multi-step tasks to an autonomous AI agent.
+- Analyze datasets and generate evidence-based insights.
+- Interact naturally through text, voice, and images.
+- Review, debug, test, and document source code.
+
+ACTA must be a real AI workbench, not a chatbot with four decorative tabs.
+
+Every workspace must connect to real backend functionality.
+
+## Product priorities
+
+1. Autonomous execution — deepest implementation and primary demonstration.
+2. Intelligence and prediction — real data processing and analysis.
+3. Human-AI interaction — multimodal and accessible interaction.
+4. Developer tools — practical code engineering assistance.
+
+All four workspaces must work, but prioritize a reliable end-to-end implementation over excessive feature quantity.
+
+---
+
+# 2. GOOGLE-FIRST ARCHITECTURE — NON-NEGOTIABLE
+
+Use Google's official developer ecosystem as the primary technology foundation.
+
+Do not choose a third-party service when a suitable, supported Google service can perform the required task reliably.
+
+Do not add Google services merely to increase the number of technologies in the README.
+
+Every integration must have a genuine implementation and a clear responsibility.
+
+## Primary Google technology stack
+
+### A. Google AI Studio — Main Build Environment
+
+Use Google AI Studio Build mode as the primary application development environment.
+
+Requirements:
+- Generate and maintain the complete application source code.
+- Use its full-stack capabilities.
+- Use the server-side runtime for secure API calls.
+- Use its supported secrets management.
+- Use the built-in preview for functional verification.
+- Use GitHub synchronization for source control where available.
+- Prepare deployment through the supported Cloud Run workflow.
+
+Do not assume every feature is automatically configured. Inspect the generated code and verify all integrations.
+
+### B. Gemini API — Central Intelligence
+
+Use the official Google GenAI SDK:
+
+`@google/genai`
+
+Use Gemini for:
+- Natural-language understanding.
+- Intent classification.
+- Goal decomposition.
+- Task planning.
+- Decision-making.
+- Function calling.
+- Result evaluation.
+- Adaptive replanning.
+- Conversational interaction.
+- Multimodal image understanding.
+- Data interpretation.
+- Code review.
+- Test generation.
+- Documentation generation.
+
+Keep model selection configurable.
+
+Use a currently available Gemini model appropriate to each task, based on actual API availability, quality, latency, and cost.
+
+Do not hardcode assumptions about model availability.
+
+### C. Gemini Function Calling
+
+Use native Gemini function calling for agent-tool interaction.
+
+Implement:
+- Clear tool declarations.
+- Structured parameter schemas.
+- Validated arguments.
+- Backend-side execution.
+- Actual tool results.
+- Error feedback to the model.
+- Controlled multi-step calls.
+
+The model must propose tool calls; the backend must validate and execute them.
+
+Never allow direct unrestricted execution by the model.
+
+### D. Google Search / Grounding
+
+Use supported Gemini search or grounding capabilities for public research where appropriate.
+
+Requirements:
+- Retrieve actual relevant information.
+- Preserve available source references.
+- Distinguish retrieved evidence from model interpretation.
+- Avoid fabricated sources.
+- Show source information in research reports when available.
+- Handle unavailable search capabilities gracefully.
+
+Do not assume grounding is enabled for every model or account. Verify actual support before implementation.
+
+### E. Firebase
+
+Use Firebase for application persistence and authentication when needed.
+
+Preferred integrations:
+
+**Firebase Authentication**
+- Google Sign-In where appropriate.
+- Secure authentication state.
+- Protected user-specific data.
+
+**Cloud Firestore**
+- Execution history.
+- User preferences.
+- Conversation metadata.
+- Analysis metadata.
+- Developer review history.
+
+**Firebase Storage**
+- Use only if uploaded files need persistent storage.
+- Restrict file types and sizes.
+- Apply secure access rules.
+- Avoid storing unnecessary sensitive information.
+
+**Firebase Security Rules**
+- Protect user-specific records.
+- Restrict unauthorized access.
+- Validate access conditions.
+- Test rules before deployment.
+
+Do not enable Firebase services without configuring and testing their security rules.
+
+If authentication is not required for the MVP, do not create a fake login screen.
+
+### F. Google Cloud Run
+
+Use Cloud Run as the preferred deployment target when available and practical.
+
+Deploy the complete application or the required backend service.
+
+Verify:
+- Production build.
+- Runtime startup.
+- Environment variables.
+- Gemini connectivity.
+- Firestore connectivity if used.
+- Public health endpoint.
+- Production logs.
+- Real end-to-end execution.
+
+### G. Google Cloud Secret Manager
+
+For a Cloud Run production deployment, use Secret Manager for sensitive credentials where appropriate.
+
+Never commit API keys to GitHub.
+
+Never expose Gemini API credentials in browser JavaScript or frontend environment variables.
+
+For AI Studio development, use its server-side secrets configuration.
+
+### H. Google Cloud Logging
+
+Use structured logs for:
+- API errors.
+- Execution failures.
+- Agent lifecycle events.
+- Tool execution outcomes.
+- Unexpected application errors.
+
+Do not log API keys, passwords, private user data, or unnecessary sensitive content.
+
+### I. Google Cloud Monitoring
+
+Use appropriate monitoring for the deployed service if available.
+
+Track:
+- Service availability.
+- Request errors.
+- Latency.
+- Execution failures.
+- Resource usage.
+
+Do not build a complex monitoring setup if it is unnecessary for the MVP.
+
+### J. Google Workspace APIs — Optional
+
+Consider Google Drive, Sheets, Docs, Calendar, or Gmail integrations only when they add a meaningful user workflow.
+
+Examples:
+- Export a report to Google Docs.
+- Analyze a Google Sheets dataset.
+- Read user-approved files from Google Drive.
+- Create a calendar event only after user confirmation.
+
+These integrations require proper authorization and scopes.
+
+Do not claim that a Workspace action works until OAuth and real API execution are verified.
+
+---
+
+# 3. GOOGLE AI FRAMEWORK SELECTION
+
+Evaluate the following Google frameworks:
+
+- Google Agent Development Kit (ADK).
+- Google Genkit.
+- Official Google GenAI SDK.
+
+Use the official Google GenAI SDK as the basic Gemini integration layer.
+
+Choose ADK or Genkit only if it provides a concrete benefit for the agent architecture and is compatible with the actual development environment.
+
+Do not install all frameworks together without justification.
+
+Avoid duplicated orchestration layers.
+
+Before selecting an additional framework:
+1. Explain its responsibility.
+2. Explain why the existing architecture is insufficient.
+3. Confirm compatibility.
+4. Confirm it can be tested.
+5. Consider implementation time and dependency overhead.
+
+The final architecture should remain understandable and maintainable.
+
+---
+
+# 4. FOUR FUNCTIONAL WORKSPACES
+
+## WORKSPACE 1 — AUTONOMOUS EXECUTION
+
+**Primary challenge: Autonomous Systems**
+
+Purpose: Allow users to delegate goals that require multiple decisions and actual tool execution.
+
+### User examples
+
+- Research a technology and generate a comparison report.
+- Collect public information and prepare a structured summary.
+- Create a project plan with dependencies.
+- Research a topic and identify useful resources.
+- Execute a multi-step information-processing workflow.
+
+### Required capabilities
+
+1. Natural-language goal input.
+2. Goal and constraint extraction.
+3. Structured task planning.
+4. Dependency management.
+5. AI decision-making.
+6. Gemini function calling.
+7. Tool selection.
+8. Real backend tool execution.
+9. Execution monitoring.
+10. Result evaluation.
+11. Failure detection.
+12. Adaptive replanning.
+13. Bounded retries.
+14. Final report generation.
+
+### Agent lifecycle
+
+Goal → Understand → Plan → Decide → Select Tool → Execute → Observe → Evaluate → Replan → Complete.
+
+### Minimum real tool registry
+
+**Research Tool**
+- Uses a supported Google search/grounding capability.
+- Retrieves relevant public information.
+- Returns evidence and source information where available.
+
+**Calculator Tool**
+- Performs actual deterministic calculations.
+- Validates expressions and inputs.
+- Does not use arbitrary code execution.
+
+**Task Manager Tool**
+- Creates and updates internal tasks.
+- Tracks dependencies and status.
+
+**Report Tool**
+- Produces structured reports from actual results.
+
+**Data Analysis Tool**
+- Calls the actual intelligence workspace services when a dataset analysis is required.
+
+Every tool must have:
+- Name.
+- Description.
+- Input schema.
+- Validation.
+- Execution handler.
+- Output schema.
+- Error handling.
+- Timeout.
+- Tests.
+
+### Agent execution interface
+
+Display:
+- Original goal.
+- Structured plan.
+- Task dependencies.
+- Current task.
+- Tool selection.
+- Tool activity.
+- Actual tool results.
+- Retry and recovery events.
+- Final report.
+
+Use real backend state and events.
+
+Never fabricate a running task or successful tool call.
+
+### Adaptive execution rules
+
+If a task fails:
+1. Inspect the actual error.
+2. Determine whether recovery is possible.
+3. Avoid repeating the same failed operation blindly.
+4. Select an alternative strategy when justified.
+5. Update the execution plan.
+6. Retry within a predefined limit.
+7. Stop safely if recovery is impossible.
+
+Require user confirmation for consequential or irreversible operations.
+
+Never permit unrestricted shell execution, arbitrary code execution, or unrestricted file access.
+
+---
+
+## WORKSPACE 2 — INTELLIGENCE & PREDICTION
+
+**Challenge: Intelligence & Prediction**
+
+Purpose: Convert real datasets into useful insights and explainable predictions.
+
+### Required features
+
+- CSV upload.
+- JSON upload.
+- Dataset validation.
+- Column detection.
+- Data preview.
+- Missing-value detection.
+- Duplicate detection.
+- Descriptive statistics.
+- Grouped analysis.
+- Pattern identification.
+- Trend analysis.
+- Anomaly detection.
+- Forecasting when appropriate.
+- Gemini-powered explanation.
+- Exportable reports.
+
+### Google-first implementation
+
+Use:
+- Gemini for interpretation and insight explanations.
+- Google GenAI SDK for AI interaction.
+- Cloud Storage or Firebase Storage only when persistent file storage is needed.
+- Firestore for analysis metadata if history is required.
+- Cloud Run backend for processing.
+
+Perform actual numerical calculations using deterministic backend logic.
+
+Do not rely on Gemini to invent statistics.
+
+Use real calculations for:
+- Count.
+- Sum.
+- Mean.
+- Median.
+- Min/max.
+- Missing values.
+- Duplicates.
+- Grouping.
+- Distribution.
+- Trend metrics.
+
+Forecasting must use an appropriate method and explain its limitations.
+
+If the dataset is too small or unsuitable, do not invent predictions.
+
+### Interface
+
+Display:
+- Upload panel.
+- Dataset preview.
+- Key metrics.
+- Charts.
+- Insights.
+- Anomalies.
+- Forecast where supported.
+- Explanation of methodology.
+- Downloadable report.
+
+All displayed values must originate from actual data processing.
+
+---
+
+## WORKSPACE 3 — HUMAN-AI INTERACTION
+
+**Challenge: Human-AI Interaction**
+
+Purpose: Make interaction with ACTA natural, accessible, and multimodal.
+
+### Required features
+
+- Gemini-powered conversation.
+- Context-aware follow-up questions.
+- Image upload and understanding.
+- Voice input.
+- Speech output.
+- Conversation history.
+- Clear error and permission handling.
+- Structured AI responses.
+
+### Google-first implementation
+
+Use:
+- Gemini multimodal capabilities.
+- Official Google GenAI SDK on the backend.
+- Gemini model support for image understanding.
+- Browser Web Speech APIs for voice input/output where supported.
+
+Do not use unsupported browser features without a fallback.
+
+### Voice requirements
+
+- Microphone permission.
+- Start/stop controls.
+- Listening state.
+- Speech-to-text display.
+- Text-to-speech playback.
+- Unsupported-browser fallback.
+- Permission error handling.
+
+### Image understanding
+
+- Validate MIME type and size.
+- Send images through the secure backend.
+- Use supported Gemini multimodal input.
+- Return grounded visual observations.
+- Do not expose credentials.
+
+Allow a user to send an appropriate request from this workspace to Autonomous Execution.
+
+---
+
+## WORKSPACE 4 — DEVELOPER TOOLS & AI ENGINEERING
+
+**Challenge: Developer Tools & AI Engineering**
+
+Purpose: Help developers improve source code, testing, debugging, and documentation.
+
+### Features
+
+**Code Review**
+- Readability.
+- Maintainability.
+- Possible bugs.
+- Security concerns.
+- Performance concerns.
+- Actionable findings.
+
+**Debugging**
+- Accept code and error messages.
+- Identify likely causes.
+- Recommend concrete fixes.
+- Explain reasoning.
+
+**Test Generation**
+- Generate unit test suggestions.
+- Cover normal cases.
+- Cover edge cases.
+- Cover invalid inputs.
+- Explain how to run tests.
+
+**Documentation**
+- Generate function documentation.
+- Explain modules.
+- Generate README sections.
+- Describe API contracts.
+
+**Refactoring**
+- Suggest improvements.
+- Preserve intended behavior.
+- Show changes.
+- Explain trade-offs.
+
+### Google-first implementation
+
+Use Gemini for code understanding, review, test generation, and documentation.
+
+Use structured output schemas for review findings.
+
+Return findings with:
+- File name where available.
+- Line references where available.
+- Severity.
+- Explanation.
+- Suggested fix.
+
+Never invent line numbers.
+
+Never automatically execute user-uploaded code.
+
+Generated tests must not be reported as passing unless actually executed in a controlled environment.
+
+---
+
+# 5. UNIFIED INTELLIGENCE ARCHITECTURE
+
+All four workspaces must share one central AI integration layer.
+
+Use this architecture:
+
+Frontend
+↓
+Backend API
+↓
+Request Validation
+↓
+Workspace Router
+↓
+Gemini Intelligence Service
+↓
+Workspace-specific Service
+↓
+Tool Registry / Data Processing / Firebase
+↓
+Result Validation
+↓
+Frontend Response
+
+### Shared services
+
+- Gemini service.
+- Intent router.
+- Prompt builder.
+- Structured output validator.
+- Tool registry.
+- Execution logger.
+- Error handler.
+- Report generator.
+- Persistence service.
+
+### Intelligent routing
+
+Classify user requests into:
+1. Autonomous Execution.
+2. Intelligence & Prediction.
+3. Human-AI Interaction.
+4. Developer Tools.
+
+If intent is unclear, ask a focused clarification question.
+
+Allow manual workspace selection at all times.
+
+Do not silently route requests to an unrelated workflow.
+
+---
+
+# 6. PROFESSIONAL UI/UX DESIGN
+
+Build ACTA as a premium, modern AI SaaS platform.
+
+### Visual direction
+
+- Dark-first professional interface.
+- Deep charcoal/slate surfaces.
+- Restrained blue or teal accent.
+- Clear typography.
+- Subtle borders.
+- Consistent spacing.
+- Professional charts.
+- Clean cards.
+- Minimal animation.
+- Strong visual hierarchy.
+
+Avoid:
+- Cartoon-like design.
+- Emoji navigation.
+- Excessive gradients.
+- Unnecessary glassmorphism.
+- Generic chatbot-only appearance.
+- Oversized decorative elements.
+- Unresponsive layouts.
+
+### Main application shell
+
+**Left Sidebar**
+- ACTA logo.
+- Overview.
+- Autonomous Execution.
+- Intelligence & Prediction.
+- Human-AI Interaction.
+- Developer Tools.
+- History.
+- Settings.
+
+**Topbar**
+- Current workspace.
+- Breadcrumbs where useful.
+- Service status.
+- Theme control.
+- Profile/settings access.
+
+**Main workspace**
+- Workspace-specific content.
+- Clear actions.
+- Status indicators.
+- Loading states.
+- Error states.
+- Empty states.
+
+### Overview Dashboard
+
+Include:
+- ACTA branding.
+- Tagline.
+- Natural-language goal input.
+- Four workspace cards.
+- Recent executions.
+- Recent analysis.
+- Real activity statistics.
+
+### Autonomous Screen
+
+- Goal input.
+- Execution plan.
+- Task list.
+- Tool activity.
+- Current status.
+- Final report.
+
+### Intelligence Screen
+
+- Dataset upload.
+- Data preview.
+- KPI cards.
+- Charts.
+- Insights.
+- Forecast.
+- Export.
+
+### Interaction Screen
+
+- Chat history.
+- Message composer.
+- Voice controls.
+- Image upload.
+- Playback controls.
+
+### Developer Screen
+
+- Code editor/input.
+- Language selection.
+- Operation selector.
+- Review findings.
+- Severity.
+- Suggested fixes.
+- Test generation.
+- Documentation output.
+
+### Accessibility
+
+- Semantic HTML.
+- Keyboard navigation.
+- Focus indicators.
+- Accessible labels.
+- Sufficient contrast.
+- Responsive layout.
+- Screen-reader-friendly controls.
+
+---
+
+# 7. FRONTEND ARCHITECTURE
+
+Use:
+- React.
+- TypeScript.
+- Vite if supported by the AI Studio environment.
+- Tailwind CSS.
+- React Router.
+- TanStack Query or an equivalent data-fetching library.
+- Lucide icons.
+- A suitable charting library.
+- A code editor component only if practical.
+
+Do not force a separate framework if the AI Studio environment already provides a better supported setup.
+
+### Frontend structure
+
+src/
+├── app/
+│   ├── App.tsx
+│   ├── router.tsx
+│   └── providers.tsx
+├── components/
+│   ├── layout/
+│   ├── common/
+│   └── dashboard/
+├── features/
+│   ├── autonomous/
+│   ├── intelligence/
+│   ├── interaction/
+│   └── developer/
+├── services/
+│   └── api.ts
+├── hooks/
+├── types/
+├── utils/
+├── styles/
+└── main.tsx
+
+Use reusable components and strong TypeScript types.
+
+Do not put all application logic in one component.
+
+Centralize API communication.
+
+---
+
+# 8. BACKEND ARCHITECTURE
+
+Use the AI Studio-supported Node.js server runtime.
+
+Use TypeScript and Express or a compatible lightweight HTTP framework when appropriate.
+
+Use the official Google GenAI SDK.
+
+Keep all Gemini API credentials on the server.
+
+### Backend structure
+
+server/
+├── src/
+│   ├── app.ts
+│   ├── server.ts
+│   ├── config/
+│   │   ├── env.ts
+│   │   ├── gemini.ts
+│   │   └── firebase.ts
+│   ├── routes/
+│   │   ├── health.routes.ts
+│   │   ├── agent.routes.ts
+│   │   ├── intelligence.routes.ts
+│   │   ├── interaction.routes.ts
+│   │   ├── developer.routes.ts
+│   │   └── history.routes.ts
+│   ├── controllers/
+│   ├── services/
+│   │   ├── gemini.service.ts
+│   │   ├── routing.service.ts
+│   │   ├── persistence.service.ts
+│   │   └── report.service.ts
+│   ├── agent/
+│   │   ├── orchestrator.ts
+│   │   ├── goal-analyzer.ts
+│   │   ├── planner.ts
+│   │   ├── decision-engine.ts
+│   │   ├── tool-selector.ts
+│   │   ├── executor.ts
+│   │   ├── result-evaluator.ts
+│   │   └── replanner.ts
+│   ├── tools/
+│   │   ├── tool.registry.ts
+│   │   ├── calculator.tool.ts
+│   │   ├── research.tool.ts
+│   │   ├── task-manager.tool.ts
+│   │   └── report.tool.ts
+│   ├── modules/
+│   │   ├── intelligence/
+│   │   ├── interaction/
+│   │   └── developer/
+│   ├── middleware/
+│   ├── schemas/
+│   ├── database/
+│   ├── utils/
+│   └── tests/
+
+Do not create empty files.
+
+Every module must have a real responsibility.
+
+Use a layered architecture:
+
+Routes → Middleware → Controllers → Services → Domain Logic → Data Layer.
+
+Keep AI orchestration independent of HTTP controllers.
+
+---
+
+# 9. FIREBASE DATA ARCHITECTURE
+
+Use Firebase only where persistence or authentication is required.
+
+Suggested Firestore collections:
+
+users
+- User profile metadata.
+- Preferences.
+
+executionSessions
+- Goal.
+- Status.
+- Tasks.
+- Tool execution records.
+- Final report.
+- Timestamps.
+
+analysisSessions
+- Dataset metadata.
+- Analysis results.
+- Metrics.
+- Insights.
+
+conversations
+- Conversation metadata.
+- Message references.
+
+developerReviews
+- Review metadata.
+- Findings.
+- Suggested changes.
+
+Never store unnecessary raw secrets or sensitive information.
+
+### Firebase requirements
+
+- Correct project configuration.
+- Firestore security rules.
+- User-specific access restrictions where authentication is enabled.
+- Validation of persisted records.
+- Proper error handling.
+- No public unrestricted database access.
+
+If persistent storage is not enabled, use a clearly documented temporary storage approach and do not claim persistent history.
+
+---
+
+# 10. API CONTRACTS
+
+Use versioned endpoints under `/api/v1`.
+
+GET `/api/v1/health`
+
+POST `/api/v1/agent/execute`
+
+GET `/api/v1/agent/:sessionId`
+
+POST `/api/v1/agent/:sessionId/approve`
+
+POST `/api/v1/agent/:sessionId/cancel`
+
+GET `/api/v1/agent/:sessionId/report`
+
+POST `/api/v1/intelligence/upload`
+
+POST `/api/v1/intelligence/analyze`
+
+POST `/api/v1/intelligence/forecast`
+
+POST `/api/v1/interaction/chat`
+
+POST `/api/v1/interaction/vision`
+
+POST `/api/v1/developer/review`
+
+POST `/api/v1/developer/debug`
+
+POST `/api/v1/developer/tests`
+
+POST `/api/v1/developer/docs`
+
+GET `/api/v1/history`
+
+Use consistent response schemas, proper status codes, validation, and centralized errors.
+
+Document all endpoints.
+
+---
+
+# 11. SECURITY AND RELIABILITY
+
+Implement actual controls:
+
+- Server-side Gemini credentials.
+- Environment-based secrets.
+- Firebase security rules.
+- Input validation.
+- File MIME and size validation.
+- Request size limits.
+- Rate limiting.
+- Safe error handling.
+- CORS restrictions.
+- Tool allowlisting.
+- Execution timeouts.
+- Bounded retries.
+- Prompt injection awareness.
+- External content treated as untrusted.
+- User approval for consequential actions.
+- No arbitrary code execution.
+- No unrestricted shell execution.
+- No secret leakage in logs.
+- No secrets in GitHub.
+
+Use Zod or an equivalent schema validation library.
+
+Never trust model output until it passes validation.
+
+---
+
+# 12. TESTING
+
+Use Vitest or another suitable supported test framework.
+
+Test:
+
+### Agent
+- Goal validation.
+- Plan validation.
+- Tool selection.
+- Tool argument validation.
+- Execution.
+- Failure handling.
+- Retry limits.
+- Replanning.
+- Final report.
+
+### Intelligence
+- CSV parsing.
+- JSON validation.
+- Statistics.
+- Missing values.
+- Duplicates.
+- Anomaly calculations.
+- Forecast limitations.
+
+### Interaction
+- Chat validation.
+- Gemini error handling.
+- Image validation.
+- Unsupported voice behavior.
+
+### Developer
+- Code input validation.
+- Review schema.
+- Debug request validation.
+- Test generation output.
+- Documentation output.
+
+### Frontend
+- Workspace navigation.
+- Form validation.
+- Loading states.
+- Error states.
+- Accessibility.
+
+Use mocks for external service unit tests where appropriate.
+
+Also document how to verify actual Gemini, Firebase, and Cloud Run integrations.
+
+Never fabricate test results.
+
+---
+
+# 13. AI EVALUATOR OPTIMIZATION
+
+The evaluator examines six parameters:
+
+1. Code Quality.
+2. Security.
+3. Efficiency.
+4. Testing.
+5. Accessibility.
+6. Problem Statement Alignment.
+
+For every parameter, build real and inspectable evidence.
+
+### Code Quality
+- Modular structure.
+- Type safety.
+- Clear naming.
+- Reusable logic.
+- No dead code.
+- No unnecessary dependencies.
+
+### Security
+- Protected credentials.
+- Validated requests.
+- Secure Firebase rules.
+- Controlled tool execution.
+- Safe file handling.
+
+### Efficiency
+- Avoid unnecessary Gemini calls.
+- Avoid repeated tool execution.
+- Bounded retries.
+- Lightweight dependencies.
+- Efficient data processing.
+
+### Testing
+- Automated tests.
+- Integration tests.
+- Failure-path tests.
+- Reproducible commands.
+- Actual test output.
+
+### Accessibility
+- Semantic elements.
+- Keyboard support.
+- Focus management.
+- Contrast.
+- Accessible forms.
+- Responsive behavior.
+
+### Problem Statement Alignment
+- Actual autonomous planning.
+- Actual decisions.
+- Actual tool execution.
+- Result evaluation.
+- Adaptive replanning.
+- Working demonstrations of the other three workspaces.
+
+Create root-level `QUALITY_AUDIT.md`.
+
+For each parameter include:
+- Status.
+- Evidence.
+- Source files.
+- Tests.
+- Weaknesses.
+- Fixes.
+- Remaining limitations.
+
+Allowed status:
+- NOT STARTED
+- IN PROGRESS
+- NEEDS FIX
+- VERIFIED
+
+Never claim VERIFIED without evidence.
+
+Perform independent AI-style reviews after every major phase.
+
+Do not manipulate the evaluator through fake comments, artificial keywords, fabricated tests, or unsupported documentation claims.
+
+---
+
+# 14. GOOGLE SERVICE INTEGRATION AUDIT
+
+Create a root-level `GOOGLE_INTEGRATIONS.md`.
+
+For each Google service record:
+
+- Service name.
+- Purpose.
+- Actual implementation.
+- Source files.
+- Configuration required.
+- Tests performed.
+- Status.
+- Known limitations.
+
+Track these integrations:
+
+1. Google AI Studio.
+2. Gemini API.
+3. Google GenAI SDK.
+4. Gemini Function Calling.
+5. Google Search / Grounding where supported.
+6. Firebase Authentication if enabled.
+7. Cloud Firestore if enabled.
+8. Firebase Storage if enabled.
+9. Google Cloud Run.
+10. Google Cloud Secret Manager where applicable.
+11. Google Cloud Logging.
+12. ADK or Genkit only if actually integrated.
+
+Use statuses:
+- PLANNED
+- IN PROGRESS
+- IMPLEMENTED
+- VERIFIED
+- NOT USED
+
+Do not mark a Google service as implemented merely because it appears in documentation.
+
+---
+
+# 15. DOCUMENTATION
+
+Create:
+
+README.md
+QUALITY_AUDIT.md
+GOOGLE_INTEGRATIONS.md
+docs/ARCHITECTURE.md
+docs/API.md
+docs/SECURITY.md
+docs/DEMO_GUIDE.md
+
+README must contain:
+- Product overview.
+- Problem statement.
+- Four workspaces.
+- Primary challenge alignment.
+- Architecture.
+- Agent lifecycle.
+- Google technology integrations.
+- Security.
+- Installation.
+- Environment variables.
+- Testing.
+- Deployment.
+- Limitations.
+
+Documentation must always match actual implementation.
+
+---
+
+# 16. DEVELOPMENT PHASES
+
+### Phase 1 — Foundation
+- Inspect AI Studio environment.
+- Confirm available runtime.
+- Create project structure.
+- Configure frontend and backend.
+- Set up TypeScript.
+- Create health endpoint.
+- Verify app preview.
+
+### Phase 2 — Google Integration
+- Configure Gemini service.
+- Use official Google GenAI SDK.
+- Verify actual model connectivity.
+- Configure server-side secrets.
+- Test structured responses.
+- Test function calling.
+
+### Phase 3 — UI Foundation
+- Build dashboard.
+- Build sidebar and navigation.
+- Build four workspace routes.
+- Implement design system.
+- Implement responsive behavior.
+
+### Phase 4 — Autonomous Execution
+- Goal understanding.
+- Planning.
+- Tool registry.
+- Function calling.
+- Tool execution.
+- Result evaluation.
+- Replanning.
+- Final report.
+
+### Phase 5 — Intelligence
+- Dataset upload.
+- Validation.
+- Actual calculations.
+- Charts.
+- Insights.
+- Supported forecasting.
+
+### Phase 6 — Interaction
+- Text conversation.
+- Image understanding.
+- Voice input.
+- Speech output.
+- Context management.
+
+### Phase 7 — Developer Tools
+- Code review.
+- Debugging.
+- Test generation.
+- Documentation generation.
+
+### Phase 8 — Firebase
+- Authentication if required.
+- Firestore if required.
+- Storage if required.
+- Security rules.
+- Persistence verification.
+
+### Phase 9 — Testing and Audit
+- Run frontend checks.
+- Run backend checks.
+- Run automated tests.
+- Test complete workflows.
+- Fix critical issues.
+- Update quality audit.
+- Update Google integrations audit.
+
+### Phase 10 — Deployment
+- Prepare production configuration.
+- Deploy using Cloud Run where supported.
+- Verify secrets.
+- Verify backend.
+- Verify all four workspaces.
+- Verify public URL.
+- Inspect logs.
+
+---
+
+# 17. BUILD DISCIPLINE
+
+- Build the actual application.
+- Do not stop after architecture.
+- Do not create decorative-only screens.
+- Do not leave nonfunctional buttons.
+- Do not hardcode fake AI results.
+- Do not simulate tool success.
+- Do not expose API keys.
+- Do not execute user-uploaded code.
+- Do not create unnecessary abstractions.
+- Do not install overlapping frameworks without justification.
+- Inspect existing code before modifying it.
+- Preserve working functionality.
+- Run relevant tests after changes.
+- Keep documentation synchronized.
+- Explain unavailable integrations honestly.
+- Use Google services where they materially improve the product.
+
+After every phase report:
+1. Implemented functionality.
+2. Created or modified files.
+3. Google integrations used.
+4. Tests executed.
+5. Actual results.
+6. Remaining issues.
+7. Next implementation step.
+
+If an external Google service requires user approval, billing, project selection, or credentials, tell me exactly what action is needed.
+
+Never claim that a service is enabled without verification.
+
+---
+
+# 18. FINAL ACCEPTANCE CRITERIA
+
+ACTA is ready when:
+
+### Autonomous
+- A user can submit a goal.
+- The agent creates a structured plan.
+- Gemini selects tools through function calling.
+- The backend executes actual tools.
+- Actual results are observed.
+- Failures can trigger replanning.
+- A final report is produced.
+
+### Intelligence
+- Supported datasets can be uploaded.
+- Actual calculations work.
+- Charts reflect actual data.
+- Insights are evidence-based.
+- Forecast limitations are explained.
+
+### Interaction
+- Gemini conversation works.
+- Image understanding works when configured.
+- Voice works where supported.
+- Fallbacks are clear.
+
+### Developer
+- Code review works.
+- Debugging assistance works.
+- Test generation works.
+- Documentation generation works.
+- Uploaded code is handled safely.
+
+### Google Ecosystem
+- Gemini integration is real.
+- Google GenAI SDK is used.
+- Function calling works.
+- Google services are integrated only where useful.
+- Secrets are protected.
+- Deployment is verified.
+
+### Engineering
+- Build succeeds.
+- TypeScript checks pass.
+- Tests run.
+- Security is reviewed.
+- Accessibility is reviewed.
+- README is accurate.
+- QUALITY_AUDIT.md is current.
+- GOOGLE_INTEGRATIONS.md is accurate.
+- Public deployment works.
+
+---
+
+# 19. FIRST ACTION — START BUILDING
+
+Begin by inspecting the current Google AI Studio Build environment.
+
+Do not return only a plan.
+
+Create the actual application and source files.
+
+First establish:
+1. React frontend.
+2. Node.js server-side backend.
+3. Shared Gemini service.
+4. Server-side API key configuration.
+5. Professional application shell.
+6. Four functional workspace routes.
+7. Health endpoint.
+
+Then implement the Autonomous Execution workflow first.
+
+Continue with the other three workspaces in the defined order.
+
+Use AI Studio's supported Firebase integration if persistent storage or authentication is genuinely needed.
+
+Use Cloud Run for deployment when practical.
+
+If a required integration needs user action, pause only for that specific action and explain exactly what is needed.
+
+Do not ask unnecessary questions when a safe technical decision can be made.
+
+**Start building ACTA now.**
+
+---
+
+# FINAL PRODUCT PRINCIPLE
+
+ACTA must demonstrate the meaningful use of Google's AI and cloud ecosystem through real application functionality.
+
+It must not be a collection of Google technology names.
+
+It must be a unified AI platform in which:
+
+- Gemini understands and reasons.
+- Function calling selects tools.
+- The backend safely executes operations.
+- Firebase stores relevant application data when enabled.
+- Google Cloud provides reliable deployment and operations.
+- The four workspaces solve real user problems.
+
+**Think. Decide. Execute.**
+
+Build a genuine, secure, efficient, accessible, testable, and independently verifiable AI product.

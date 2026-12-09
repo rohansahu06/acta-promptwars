@@ -1,0 +1,18 @@
+# ACTA — Google Service Integration Audit
+
+This document tracks only actual Google integrations present in the codebase.
+
+| Service | Purpose | Implementation | Source Files | Config Required | Tests Performed | Status | Known Limitations |
+|---|---|---|---|---|---|---|---|
+| **Google AI Studio** | Primary full-stack build & runtime environment | App structured for AI Studio Node/Vite runtime on port 3000 with server-side secrets | `server.ts`, `metadata.json`, `.env.example` | None beyond AI Studio workspace | `npm run build`, `npm run lint` | VERIFIED | Preview runtime uses injected secrets |
+| **Gemini API** | Central intelligence for planning, routing, chat, vision, insights, and dev tools | Server-side requests via `@google/genai` (`gemini-4-hydrogen` default) | `server/src/services/gemini.service.ts` | `GEMINI_API_KEY` | Verified error handling & schema validation | IMPLEMENTED | Requires valid `GEMINI_API_KEY` at runtime |
+| **Google GenAI SDK** | Official TypeScript SDK (`@google/genai ^3.8.0`) | `GoogleGenAI` client with `User-Agent: aistudio-build` | `package.json`, `server/src/services/gemini.service.ts` | `GEMINI_API_KEY` | TypeScript check & module imports verified | VERIFIED | Live API calls require runtime key |
+| **Gemini Function Calling** | Structured tool proposals by agent | `FunctionDeclaration` schemas for 5 allowlisted tools + backend validation | `server/src/tools/tool.registry.ts`, `server/src/agent/orchestrator.ts` | `GEMINI_API_KEY` | `tests/validation.test.ts` tests allowlist & arg validation | IMPLEMENTED | End-to-end live loop requires runtime key |
+| **Google Search / Grounding** | Public web research in `web_research` tool | Uses `tools: [{ googleSearch: {} }]` and extracts `groundingChunks` URLs | `server/src/services/gemini.service.ts`, `server/src/tools/research.tool.ts` | `GEMINI_API_KEY` | Error propagation handled cleanly | IMPLEMENTED | Dependent on account/model grounding availability |
+| **Firebase Authentication** | Optional user sign-in | Not enabled; MVP operates without login friction | — | N/A | N/A | NOT USED | Single-workspace persistence mode |
+| **Cloud Firestore** | Optional cloud persistence | Replaced by documented local JSON store (`.data/acta-store.json`) | `server/src/services/persistence.service.ts` | N/A | Exercised in `tests/api.test.ts` | NOT USED | Local JSON store does not sync across stateless containers |
+| **Firebase Storage** | Optional persistent file storage | Datasets and images processed in-memory/JSON store with size limits | `server/src/routes/v1.routes.ts` | N/A | `tests/api.test.ts` | NOT USED | Uploaded raw datasets capped at 20 recent items |
+| **Google Cloud Run** | Production container/server deployment | Single Node/Express `npm start` serving `dist/` and `/api/v1` on `PORT=3000` | `package.json`, `server.ts` | `PORT`, `GEMINI_API_KEY` | `npm run build` verified | PLANNED | Live Cloud Run URL verified upon deploy |
+| **Google Cloud Secret Manager** | Production secret injection | App reads `process.env.GEMINI_API_KEY` cleanly with zero hardcoded keys | `server/src/config/env.ts` | Secret mounted as env var | Verified secret redaction in `logger.ts` | PLANNED | Managed externally in Cloud Run / AI Studio |
+| **Google Cloud Logging** | Structured JSON backend logs | Emits single-line JSON logs with severity, event, timestamp, and secret redaction | `server/src/utils/logger.ts` | None | Verified in `tests/api.test.ts` stdout | IMPLEMENTED | Logs to stdout/stderr for Cloud Run ingestion |
+| **ADK / Genkit** | Alternative agent frameworks | Not installed; `@google/genai` direct orchestration chosen for clarity and low overhead | — | N/A | N/A | NOT USED | N/A |
